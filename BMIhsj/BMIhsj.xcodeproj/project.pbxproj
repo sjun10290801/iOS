@@ -6,8 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		68C77DED30A4502300425440 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 68C77DEC30A4502300425440 /* WebKit.framework */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		683E6835309B079100724FCD /* BMIhsj.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BMIhsj.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		68C77DEC30A4502300425440 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -36,6 +41,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				68C77DED30A4502300425440 /* WebKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -46,6 +52,7 @@
 			isa = PBXGroup;
 			children = (
 				683E6837309B079100724FCD /* BMIhsj */,
+				68C77DEB30A4502200425440 /* Frameworks */,
 				683E6836309B079100724FCD /* Products */,
 			);
 			sourceTree = "<group>";
@@ -56,6 +63,14 @@
 				683E6835309B079100724FCD /* BMIhsj.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		68C77DEB30A4502200425440 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				68C77DEC30A4502300425440 /* WebKit.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
