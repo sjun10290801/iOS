@@ -12,14 +12,25 @@ class WebViewController: UIViewController {
     @IBOutlet weak var webView: WKWebView!
     
     @IBAction func goNaver(_ sender: UIButton) {
-        let url = URL(string : "https://youtube.com")
-        let request = URLRequest(url : url!)
-        webView.load(request)
+//        guard let url = URL(string : "https://m.n111aver.com") else { return }
+//            let request = URLRequest(url : url)
+//            webView.load(request)
+        
+//        if let url = URL(string: "https://sjun1029.tistory.com") {
+//            let request = URLRequest(url: url)
+//            webView.load(request)
+//        }
+        let url = URL(string : "https://m.n111aver.com")
+                let request = URLRequest(url : url!)
+                webView.load(request)
+        
     }
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // Do any additional setup after loading the view.
+        let url = URL(string : "https://sjun1029.tistory.com/")
+        let request = URLRequest(url : url!)
+        webView.load(request)
     }
     
 

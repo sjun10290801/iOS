@@ -7,6 +7,19 @@
 
 import UIKit
 
+// var bmiHistory: [String] = [] //1. 기록을 저장할 빈(empty) 배열, 배열은 다음학기
+var bmiHistory: [String] = // 기록 배열
+UserDefaults.standard.stringArray(forKey: "history") ?? [] {
+    // 처음 쓸 때 한번: 휴대폰에 저장된 배열을 불러옴, 없으면 빈 배열로 설정
+    didSet { // 프로퍼티 감시자(Property Observer)
+        // bmiHistory의 값이 변경된 직후에 자동으로 실행되는 코드 블록
+        // bmiHistory.append(), bmiHistory.remove()를 실행하는 순간 자동 실행
+        UserDefaults.standard.set(bmiHistory, forKey: "history")
+        // 바뀐 배열 전체를 "history"라는 이름(key)으로 휴대폰에 저장(덮어쓰기)
+    }
+}
+var newCount = 0 //1. History탭에서 확인하지 않은 새 기록 수(배지용)
+
 class ViewController: UIViewController {
     @IBOutlet weak var txtHeight: UITextField!
     @IBOutlet weak var txtWeight: UITextField!
@@ -46,13 +59,22 @@ class ViewController: UIViewController {
             lblResult.clipsToBounds = true
             lblResult.layer.cornerRadius = 10
             lblResult.text = "BMI:\(shortenedBmi), 판정:\(body)"
+            
+            let formatter = DateFormatter() // 날짜를 문자열로 바꿔 줌
+            formatter.dateFormat = "M/d HH:mm" // 모양: 월/일 시:분 (예: 11/14 12:10)
+            let now = formatter.string(from: Date())
+            bmiHistory.insert("* " + now + " BMI:\(shortenedBmi), 판정:\(body)", at: 0)
+            print(bmiHistory)
+            newCount += 1
+            tabBarController?.tabBar.items?[3].badgeValue = "\(newCount)"
+            
         }
     }
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
     }
-
-
+    
+    
 }
 
